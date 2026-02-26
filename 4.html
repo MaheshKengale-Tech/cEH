@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<!-- saved from url=(0097)file:///C:/Users/Rakesh%20Kengale/Desktop/M@hesh/Sunrise%20Int/Module%201/21-1-2026%20Wed/04.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Types of Vulnerabilities</title>
+<script src="./0004_files/saved_resource"></script>
+<link href="./0004_files/all.min.css" rel="stylesheet">
+<link href="./0004_files/css2" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0F172A; /* Slate 900 */
+            font-family: 'Montserrat', sans-serif;
+            color: #F8FAFC; /* Slate 50 */
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header styling */
+        .header {
+            padding: 30px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #334155; /* Slate 700 */
+            background-color: #1E293B; /* Slate 800 */
+            z-index: 10;
+        }
+
+        .slide-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #38BDF8; /* Sky 400 */
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .slide-subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #94A3B8; /* Slate 400 */
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Main content area */
+        .content-area {
+            display: flex;
+            flex: 1;
+            padding: 40px 60px;
+            gap: 30px;
+            align-items: stretch;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Category Card Styling */
+        .category-card {
+            flex: 1;
+            background-color: #1E293B;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .card-header {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 16px;
+            border: 2px solid;
+            background-color: rgba(15, 23, 42, 0.5);
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #0F172A; /* Darker inner bg */
+            margin: 0 4px 4px 4px; /* Small gap for border effect */
+            border-radius: 0 0 8px 8px;
+        }
+
+        .vuln-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .vuln-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vuln-name {
+            font-weight: 600;
+            color: #E2E8F0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vuln-impact {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 12px;
+            color: #94A3B8;
+            margin-left: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Software Theme (Blue) */
+        .theme-software .icon-circle {
+            border-color: #38BDF8;
+            color: #38BDF8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+        .theme-software .card-title { color: #38BDF8; }
+        .theme-software .card-header { background-color: rgba(56, 189, 248, 0.05); }
+        .theme-software .vuln-name i { color: #38BDF8; }
+
+        /* Hardware Theme (Purple) */
+        .theme-hardware .icon-circle {
+            border-color: #A855F7;
+            color: #A855F7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+        .theme-hardware .card-title { color: #A855F7; }
+        .theme-hardware .card-header { background-color: rgba(168, 85, 247, 0.05); }
+        .theme-hardware .vuln-name i { color: #A855F7; }
+
+        /* Network Theme (Green) */
+        .theme-network .icon-circle {
+            border-color: #10B981;
+            color: #10B981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+        .theme-network .card-title { color: #10B981; }
+        .theme-network .card-header { background-color: rgba(16, 185, 129, 0.05); }
+        .theme-network .vuln-name i { color: #10B981; }
+
+        /* Footer */
+        .footer {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            font-size: 12px;
+            color: #64748B;
+            background-color: #0F172A;
+            border-top: 1px solid #1E293B;
+            z-index: 10;
+        }
+
+        /* Decorative Background */
+        .bg-tech-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .line {
+            position: absolute;
+            background-color: #334155;
+        }
+
+        .impact-arrow {
+            color: #64748B;
+            font-size: 10px;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style></head>
+<body>
+<div class="slide-container">
+<!-- Decorative Background Elements -->
+<div class="bg-tech-lines">
+<div class="line" style="top: 20%; left: 0; width: 100%; height: 1px;"></div>
+<div class="line" style="bottom: 30%; left: 0; width: 100%; height: 1px;"></div>
+<div class="line" style="top: 0; left: 33.33%; width: 1px; height: 100%;"></div>
+<div class="line" style="top: 0; right: 33.33%; width: 1px; height: 100%;"></div>
+<i class="fa-solid fa-microchip" style="position: absolute; bottom: 100px; right: 50px; font-size: 200px; opacity: 0.03; color: white;"></i>
+</div>
+<!-- Header -->
+<header class="header">
+<div class="title-container">
+<h1 class="slide-title">Types of Vulnerabilities</h1>
+<p class="slide-subtitle">Categorizing Security Weaknesses</p>
+</div>
+<div style="font-family: &#39;Roboto Mono&#39;, monospace; color: #38BDF8; font-weight: 700;">MODULE: 05</div>
+</header>
+<!-- Main Content -->
+<div class="content-area">
+<!-- Card 1: Software -->
+<div class="category-card theme-software">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fa-solid fa-code"></i>
+</div>
+<h2 class="card-title">Software</h2>
+</div>
+<div class="card-body">
+<ul class="vuln-list">
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-bug"></i>
+<p style="margin:0;">Buffer Overflow</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Allows arbitrary code execution</p>
+</div>
+</li>
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-database"></i>
+<p style="margin:0;">SQL Injection (SQLi)</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Database compromise &amp; data theft</p>
+</div>
+</li>
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-brands fa-js"></i>
+<p style="margin:0;">Cross-Site Scripting (XSS)</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Session hijacking &amp; user redirection</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Card 2: Hardware -->
+<div class="category-card theme-hardware">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fa-solid fa-microchip"></i>
+</div>
+<h2 class="card-title">Hardware</h2>
+</div>
+<div class="card-body">
+<ul class="vuln-list">
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-memory"></i>
+<p style="margin:0;">Firmware Bugs</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Persistent unauthorized access</p>
+</div>
+</li>
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-wave-square"></i>
+<p style="margin:0;">Side-channel Attacks</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Leaking sensitive data (keys/tokens)</p>
+</div>
+</li>
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-bolt"></i>
+<p style="margin:0;">Hardware Trojans</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Backdoor access via physical mod</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Card 3: Network -->
+<div class="category-card theme-network">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fa-solid fa-network-wired"></i>
+</div>
+<h2 class="card-title">Network</h2>
+</div>
+<div class="card-body">
+<ul class="vuln-list">
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-door-open"></i>
+<p style="margin:0;">Open Ports</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Unnecessary entry points for attack</p>
+</div>
+</li>
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-lock-open"></i>
+<p style="margin:0;">Weak Encryption</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Interception (Man-in-the-Middle)</p>
+</div>
+</li>
+<li class="vuln-item">
+<div class="vuln-name">
+<i class="fa-solid fa-fire"></i>
+<p style="margin:0;">Misconfigured Firewalls</p>
+</div>
+<div class="vuln-impact">
+<i class="fa-solid fa-arrow-right impact-arrow"></i>
+<p style="margin:0;">Exposure of internal systems</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-left"></div>
+<div class="footer-right"></div>
+</footer>
+</div>
+
+</body></html>

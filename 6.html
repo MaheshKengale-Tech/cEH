@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detection Outcomes Matrix</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0F172A; /* Slate 900 */
+            font-family: 'Montserrat', sans-serif;
+            color: #F8FAFC; /* Slate 50 */
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header styling */
+        .header {
+            padding: 30px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #334155; /* Slate 700 */
+            background-color: #1E293B; /* Slate 800 */
+            z-index: 10;
+        }
+
+        .slide-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #38BDF8; /* Sky 400 */
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .slide-subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #94A3B8; /* Slate 400 */
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Main content area */
+        .content-area {
+            display: flex;
+            flex: 1;
+            padding: 40px 60px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Matrix Layout Grid */
+        .matrix-wrapper {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            height: 100%;
+            max-width: 1100px;
+        }
+
+        /* Matrix Labels (Axis Headers) */
+        .axis-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            color: #94A3B8;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .axis-header-top {
+            background-color: #1E293B;
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid #334155;
+        }
+
+        .axis-header-side {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            background-color: #1E293B;
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid #334155;
+            height: 100%;
+        }
+
+        /* Quadrant Cards */
+        .quadrant-card {
+            background-color: #1E293B;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .quadrant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .icon-large {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 100px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .description-text {
+            font-size: 14px;
+            color: #CBD5E1;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .example-box {
+            margin-top: auto;
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid;
+            font-size: 12px;
+        }
+
+        .example-label {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 10px;
+            margin-bottom: 4px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        /* Specific Quadrant Themes */
+        
+        /* True Positive (Top Left) - Green/Success */
+        .theme-tp {
+            border-top: 4px solid #10B981;
+        }
+        .theme-tp .card-title { color: #10B981; }
+        .theme-tp .card-status { background-color: rgba(16, 185, 129, 0.2); color: #10B981; }
+        .theme-tp .example-box { border-left-color: #10B981; }
+        .theme-tp .example-label { color: #10B981; }
+
+        /* False Positive (Top Right) - Yellow/Warning */
+        .theme-fp {
+            border-top: 4px solid #F59E0B;
+        }
+        .theme-fp .card-title { color: #F59E0B; }
+        .theme-fp .card-status { background-color: rgba(245, 158, 11, 0.2); color: #F59E0B; }
+        .theme-fp .example-box { border-left-color: #F59E0B; }
+        .theme-fp .example-label { color: #F59E0B; }
+
+        /* False Negative (Bottom Left) - Red/Danger */
+        .theme-fn {
+            border-top: 4px solid #EF4444;
+        }
+        .theme-fn .card-title { color: #EF4444; }
+        .theme-fn .card-status { background-color: rgba(239, 68, 68, 0.2); color: #EF4444; }
+        .theme-fn .example-box { border-left-color: #EF4444; }
+        .theme-fn .example-label { color: #EF4444; }
+
+        /* True Negative (Bottom Right) - Blue/Safe */
+        .theme-tn {
+            border-top: 4px solid #3B82F6;
+        }
+        .theme-tn .card-title { color: #3B82F6; }
+        .theme-tn .card-status { background-color: rgba(59, 130, 246, 0.2); color: #3B82F6; }
+        .theme-tn .example-box { border-left-color: #3B82F6; }
+        .theme-tn .example-label { color: #3B82F6; }
+
+
+        /* Footer */
+        .footer {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            font-size: 12px;
+            color: #64748B;
+            background-color: #0F172A;
+            border-top: 1px solid #1E293B;
+            z-index: 10;
+        }
+        
+        /* Background Grid Pattern */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, #334155 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="bg-grid"></div>
+<!-- Header -->
+<header class="header">
+<div class="title-container">
+<h1 class="slide-title">Detection Outcomes Matrix</h1>
+<p class="slide-subtitle">Accuracy Analysis: Reality vs. Scanner Results</p>
+</div>
+<div style="font-family: 'Roboto Mono', monospace; color: #38BDF8; font-weight: 700;">MODULE: 05</div>
+</header>
+<!-- Main Content -->
+<div class="content-area">
+<div class="matrix-wrapper">
+<!-- Grid 0,0: Empty corner -->
+<div></div>
+<!-- Grid 0,1: Top Label 1 -->
+<div class="axis-label axis-header-top">
+<i class="fa-solid fa-bug" style="margin-right: 8px;"></i>
+                Vulnerability Exists
+            </div>
+<!-- Grid 0,2: Top Label 2 -->
+<div class="axis-label axis-header-top">
+<i class="fa-solid fa-check-shield" style="margin-right: 8px;"></i>
+                No Vulnerability
+            </div>
+<!-- Grid 1,0: Side Label 1 -->
+<div class="axis-label axis-header-side">
+<i class="fa-solid fa-bell" style="margin-bottom: 8px; transform: rotate(90deg);"></i>
+                Scanner Alerts
+            </div>
+<!-- Grid 1,1: True Positive -->
+<div class="quadrant-card theme-tp">
+<i class="fa-solid fa-circle-check icon-large"></i>
+<div class="quadrant-header">
+<h2 class="card-title">True Positive</h2>
+<span class="card-status">Correct Alarm</span>
+</div>
+<div class="card-body">
+<p class="description-text">
+                        The tool correctly identifies a real vulnerability. This is the ideal outcome for a scanner.
+                    </p>
+<div class="example-box">
+<span class="example-label">Security Example</span>
+<p style="margin: 0; color: #E2E8F0;">
+                            A scanner reports "Password Leak" and it is true; the system is compromised.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Grid 1,2: False Positive -->
+<div class="quadrant-card theme-fp">
+<i class="fa-solid fa-triangle-exclamation icon-large"></i>
+<div class="quadrant-header">
+<h2 class="card-title">False Positive</h2>
+<span class="card-status">Fake Alarm</span>
+</div>
+<div class="card-body">
+<p class="description-text">
+                        The tool claims there is a vulnerability, but the system is actually secure. Wastes time.
+                    </p>
+<div class="example-box">
+<span class="example-label">Security Example</span>
+<p style="margin: 0; color: #E2E8F0;">
+                            Scanner says "Server Hacked!" but it's just a bug or misinterpretation of a config.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Grid 2,0: Side Label 2 -->
+<div class="axis-label axis-header-side">
+<i class="fa-solid fa-bell-slash" style="margin-bottom: 8px; transform: rotate(90deg);"></i>
+                Scanner Silent
+            </div>
+<!-- Grid 2,1: False Negative -->
+<div class="quadrant-card theme-fn">
+<i class="fa-solid fa-skull-crossbones icon-large"></i>
+<div class="quadrant-header">
+<h2 class="card-title">False Negative</h2>
+<span class="card-status">Dangerous Silence</span>
+</div>
+<div class="card-body">
+<p class="description-text">
+                        The tool fails to detect a real vulnerability. This gives a false sense of security.
+                    </p>
+<div class="example-box">
+<span class="example-label">Security Example</span>
+<p style="margin: 0; color: #E2E8F0;">
+                            Scanner reports "All Safe!" but hackers are secretly stealing data via an unknown exploit.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Grid 2,2: True Negative -->
+<div class="quadrant-card theme-tn">
+<i class="fa-solid fa-shield-heart icon-large"></i>
+<div class="quadrant-header">
+<h2 class="card-title">True Negative</h2>
+<span class="card-status">Correct Silence</span>
+</div>
+<div class="card-body">
+<p class="description-text">
+                        The tool stays silent, and the system is indeed secure. This confirms a clean health check.
+                    </p>
+<div class="example-box">
+<span class="example-label">Security Example</span>
+<p style="margin: 0; color: #E2E8F0;">
+                            Scanner says "No Viruses Found," and the PC is actually clean and safe.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-left">www.risewithsunrise.in | +91 77009 65216</div>
+<div class="footer-right">Page 06</div>
+</footer>
+</div>
+</body>
+</html>

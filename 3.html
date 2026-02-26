@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CVE vs CWE Comparison</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0F172A; /* Slate 900 */
+            font-family: 'Montserrat', sans-serif;
+            color: #F8FAFC; /* Slate 50 */
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header styling */
+        .header {
+            padding: 30px 60px 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #334155; /* Slate 700 */
+            background-color: #1E293B; /* Slate 800 */
+            z-index: 10;
+        }
+
+        .slide-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #38BDF8; /* Sky 400 */
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .slide-subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #94A3B8; /* Slate 400 */
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Main content area */
+        .content-area {
+            display: flex;
+            flex: 1;
+            padding: 40px 60px;
+            gap: 40px;
+            position: relative;
+        }
+
+        /* Comparison Columns */
+        .comparison-column {
+            flex: 1;
+            background-color: #1E293B; /* Slate 800 */
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+
+        .col-header {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .col-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .col-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-abbr {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .col-full-name {
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .col-body {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .definition-box {
+            background-color: rgba(15, 23, 42, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .definition-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #CBD5E1;
+            margin: 0;
+        }
+
+        .section-label {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #94A3B8;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .example-card {
+            margin-top: auto;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+        }
+
+        .code-snippet {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            color: #E2E8F0;
+        }
+
+        /* Specific Styles for CVE (Left) */
+        .cve-theme .col-header {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(30, 41, 59, 0) 100%); /* Placeholder for gradient-like effect using solid color with alpha overlay if needed, but per instructions no gradients. Using flat color */
+            background-color: rgba(56, 189, 248, 0.05);
+        }
+        .cve-theme .col-icon-box {
+            background-color: rgba(56, 189, 248, 0.15);
+            color: #38BDF8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .cve-theme .col-abbr { color: #38BDF8; }
+        .cve-theme .definition-box { border-left-color: #38BDF8; }
+        .cve-theme .example-tag {
+            background-color: #38BDF8;
+            color: #0F172A;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Specific Styles for CWE (Right) */
+        .cwe-theme .col-header {
+            background-color: rgba(168, 85, 247, 0.05);
+        }
+        .cwe-theme .col-icon-box {
+            background-color: rgba(168, 85, 247, 0.15);
+            color: #A855F7;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+        .cwe-theme .col-abbr { color: #A855F7; }
+        .cwe-theme .definition-box { border-left-color: #A855F7; }
+        .cwe-theme .example-tag {
+            background-color: #A855F7;
+            color: #FFFFFF;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* VS Badge */
+        .vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background-color: #0F172A;
+            border: 2px solid #64748B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-style: italic;
+            color: #64748B;
+            z-index: 20;
+            box-shadow: 0 0 0 10px #0F172A; /* Fake margin */
+        }
+
+        /* Footer */
+        .footer {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            font-size: 12px;
+            color: #64748B;
+            background-color: #0F172A;
+            border-top: 1px solid #1E293B;
+            z-index: 10;
+        }
+
+        /* Decorative Background */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.05;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.5) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Grid -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<header class="header">
+<div class="title-container">
+<h1 class="slide-title">CVE <span style="color: #64748B; font-weight: 300;">vs</span> CWE</h1>
+<p class="slide-subtitle">Identification vs. Classification</p>
+</div>
+<div style="font-family: 'Roboto Mono', monospace; color: #38BDF8; font-weight: 700;">MODULE: 05</div>
+</header>
+<!-- Main Content -->
+<div class="content-area">
+<!-- VS Badge in center -->
+<div class="vs-badge">VS</div>
+<!-- Left Column: CVE -->
+<div class="comparison-column cve-theme">
+<div class="col-header">
+<div class="col-icon-box">
+<i class="fa-solid fa-barcode"></i>
+</div>
+<div class="col-title-group">
+<span class="col-abbr">CVE</span>
+<span class="col-full-name">Common Vulnerabilities &amp; Exposures</span>
+</div>
+</div>
+<div class="col-body">
+<div>
+<span class="section-label">DEFINITION &amp; PURPOSE</span>
+<div class="definition-box">
+<p class="definition-text">
+                                A <strong>unique ID</strong> assigned to a specific, publicly known security vulnerability in software or hardware. It acts as a standard identifier for referencing concrete flaws.
+                            </p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span class="section-label">KEY CHARACTERISTIC</span>
+<p style="color: #94A3B8; font-size: 14px; margin: 0;">
+<i class="fa-solid fa-fingerprint" style="margin-right: 8px; color: #38BDF8;"></i> Represents an <strong>actual instance</strong>.
+                        </p>
+</div>
+<div class="example-card">
+<div class="example-header">
+<span class="section-label" style="margin:0;">REAL-WORLD EXAMPLE</span>
+<span class="example-tag">CVE-2021-34473</span>
+</div>
+<p style="font-size: 13px; color: #CBD5E1; margin: 0 0 8px 0;">
+                            Microsoft Exchange Server Remote Code Execution Vulnerability.
+                        </p>
+<div class="code-snippet" style="color: #64748B;">
+                            &gt; Severity: Critical (9.8)<br/>
+                            &gt; Status: Patched
+                        </div>
+</div>
+</div>
+</div>
+<!-- Right Column: CWE -->
+<div class="comparison-column cwe-theme">
+<div class="col-header">
+<div class="col-icon-box">
+<i class="fa-solid fa-folder-tree"></i>
+</div>
+<div class="col-title-group">
+<span class="col-abbr">CWE</span>
+<span class="col-full-name">Common Weakness Enumeration</span>
+</div>
+</div>
+<div class="col-body">
+<div>
+<span class="section-label">DEFINITION &amp; PURPOSE</span>
+<div class="definition-box">
+<p class="definition-text">
+                                A category system for <strong>types of weaknesses</strong>. It classifies the root causes (design or coding mistakes) that can lead to many different vulnerabilities.
+                            </p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span class="section-label">KEY CHARACTERISTIC</span>
+<p style="color: #94A3B8; font-size: 14px; margin: 0;">
+<i class="fa-solid fa-layer-group" style="margin-right: 8px; color: #A855F7;"></i> Represents a <strong>class of errors</strong>.
+                        </p>
+</div>
+<div class="example-card">
+<div class="example-header">
+<span class="section-label" style="margin:0;">REAL-WORLD EXAMPLE</span>
+<span class="example-tag">CWE-79</span>
+</div>
+<p style="font-size: 13px; color: #CBD5E1; margin: 0 0 8px 0;">
+                            Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting').
+                        </p>
+<div class="code-snippet" style="color: #64748B;">
+                            &gt; Parent: CWE-74 (Injection)<br/>
+                            &gt; Related: Top 25 Most Dangerous
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-left">www.risewithsunrise.in | +91 77009 65216</div>
+<div class="footer-right">Page 03</div>
+</footer>
+</div>
+</body>
+</html>
